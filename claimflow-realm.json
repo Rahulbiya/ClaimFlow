@@ -1,0 +1,43 @@
+{
+  "realm": "claimflow",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "CUSTOMER" },
+      { "name": "OFFICER" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "claimflow-ui",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"]
+    }
+  ],
+  "users": [
+    {
+      "username": "customer1",
+      "enabled": true,
+      "email": "customer1@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "Customer",
+      "credentials": [{ "type": "password", "value": "test123", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    },
+    {
+      "username": "officer1",
+      "enabled": true,
+      "email": "officer1@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "Officer",
+      "credentials": [{ "type": "password", "value": "test123", "temporary": false }],
+      "realmRoles": ["OFFICER"]
+    }
+  ]
+}

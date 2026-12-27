@@ -1,0 +1,24 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: policies
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/policies/**
+            - id: claims
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/claims/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8085/realms/claimflow

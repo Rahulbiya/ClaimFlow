@@ -1,0 +1,20 @@
+services:
+  claim-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: policydb
+      POSTGRES_PASSWORD: secret   # local practice only
+    ports:
+      - "5435:5432"
+    volumes:
+      - claim-data:/var/lib/postgresql/data
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin   # local practice only
+    ports:
+      - "8085:8080"
+volumes:
+  claim-data:
